@@ -23,7 +23,7 @@
     ":label(renovate)",
     "helpers:disableTypesNodeMajor"
   ],
-  "prConcurrentLimit": 1,
+  "prConcurrentLimit": 10,
   "postUpdateOptions": [
     "gomodTidy"
   ],
