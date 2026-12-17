@@ -74,6 +74,18 @@
       "groupName": "go"
     },
     {
+      "description": "Take Go releases at once. Patch releases are security fixes, and the golang image gives no release time, so waiting would split the image from the go directive",
+      "matchDatasources": [
+        "golang-version",
+        "docker"
+      ],
+      "matchPackageNames": [
+        "go",
+        "golang"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "A new Go minor is a language release, so a person merges it",
       "matchDatasources": [
         "golang-version",
