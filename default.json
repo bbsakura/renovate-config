@@ -31,5 +31,62 @@
   ],
   "env": {
     "GOPRIVATE": "github.com/bbsakura/*"
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Update indirect Go modules too. Renovate skips them by default, so a vulnerable indirect module stays until a direct dependency happens to raise it",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "enabled": true,
+      "groupName": "indirect Go modules"
+    },
+    {
+      "description": "Raise the go directive. Renovate treats it as a lower bound and leaves it alone by default, while CI reads the Go version from it",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepNames": [
+        "go"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Update the Go version everywhere in one PR. The golang image sets GOTOOLCHAIN=local, so a go directive newer than the image fails docker build",
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "groupName": "go"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "golang"
+      ],
+      "groupName": "go"
+    },
+    {
+      "description": "A new Go minor is a language release, so a person merges it",
+      "matchDatasources": [
+        "golang-version",
+        "docker"
+      ],
+      "matchPackageNames": [
+        "go",
+        "golang"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": false
+    }
+  ]
 }
