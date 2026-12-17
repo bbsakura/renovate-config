@@ -21,7 +21,8 @@
     ":timezone(Asia/Tokyo)",
     "schedule:nonOfficeHours",
     ":label(renovate)",
-    "helpers:disableTypesNodeMajor"
+    "helpers:disableTypesNodeMajor",
+    "helpers:pinGitHubActionDigests"
   ],
   "prConcurrentLimit": 10,
   "minimumReleaseAge": "3 days",
