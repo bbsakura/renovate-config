@@ -24,6 +24,8 @@
     "helpers:disableTypesNodeMajor"
   ],
   "prConcurrentLimit": 10,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "postUpdateOptions": [
     "gomodTidy"
   ],
