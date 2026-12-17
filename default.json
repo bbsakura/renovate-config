@@ -41,8 +41,18 @@
       "matchDepTypes": [
         "indirect"
       ],
-      "enabled": true,
-      "groupName": "indirect Go modules"
+      "enabled": true
+    },
+    {
+      "description": "Update the genproto modules together. Mixed versions make one package visible from two modules and the build fails with an ambiguous import",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "google.golang.org/genproto",
+        "google.golang.org/genproto/**"
+      ],
+      "groupName": "genproto"
     },
     {
       "description": "Raise the go directive. Renovate treats it as a lower bound and leaves it alone by default, while CI reads the Go version from it",
