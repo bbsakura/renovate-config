@@ -110,6 +110,24 @@
         "minor"
       ],
       "automerge": false
+    },
+    {
+      "description": "Offer one PR per action for major updates. One PR for each major in between fills the concurrent PR limit with updates nobody will merge",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "separateMultipleMajor": false
+    },
+    {
+      "description": "Merge the PRs that pin actions to a commit hash. They keep the version and only change how it is written",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
     }
   ]
 }
