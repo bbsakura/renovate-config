@@ -119,9 +119,17 @@
       "separateMultipleMajor": false
     },
     {
-      "description": "Merge the PRs that pin actions to a commit hash. They keep the version and only change how it is written",
+      "description": "Pin the images in Dockerfiles to a digest. A tag can be moved to another image, and a rebuilt image behind the same tag would enter the next build without a PR",
       "matchManagers": [
-        "github-actions"
+        "dockerfile"
+      ],
+      "pinDigests": true
+    },
+    {
+      "description": "Merge the PRs that pin actions and images. They keep the version and only change how it is written",
+      "matchManagers": [
+        "github-actions",
+        "dockerfile"
       ],
       "matchUpdateTypes": [
         "pin",
